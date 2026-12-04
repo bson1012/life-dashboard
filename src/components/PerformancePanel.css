@@ -19,7 +19,7 @@
 
 .perf-row {
   padding: 10px 0;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid var(--hair);
 }
 
 .perf-head {
@@ -38,7 +38,7 @@
   margin-top: 6px;
   height: 8px;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.06);
+  background: var(--hair);
   overflow: hidden;
 }
 
@@ -51,14 +51,14 @@
 .perf-status {
   display: block;
   margin-top: 4px;
-  color: #7a6f86;
+  color: var(--lilac-muted);
 }
 
 .perf-benefit {
   margin-top: 4px;
   padding: 6px 10px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.5);
+  background: var(--glass-soft);
 }
 
 .perf-sub {
@@ -74,7 +74,7 @@
   margin-top: 4px;
   height: 6px;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.07);
+  background: var(--track);
   overflow: hidden;
 }
 

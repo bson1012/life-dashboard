@@ -9,6 +9,8 @@ import { formatDateTime } from './utils/format';
 import { PAGES, TABS, pageFromPath, toUrl } from './config/pages';
 import logo from './assets/logo.svg';
 import AccountStatus from './components/AccountStatus';
+import DataManager from './components/DataManager';
+import ThemeToggle from './components/ThemeToggle';
 import './App.css';
 
 
@@ -21,6 +23,7 @@ export default function App() {
   const [alerts, setAlerts] = useState([]);
   const [menuOpen, setMenuOpen] = useState(false); // 휴대폰: 페이지 제목을 누르면 나오는 이동 메뉴
   const [perm, setPerm] = useState(hasNotification ? Notification.permission : 'unsupported');
+  const [dataOpen, setDataOpen] = useState(false); // 전체 관리(내보내기 / 가져오기): 사이드바·휴대폰 메뉴·홈에서 엽니다
 
   function setTab(id) {
     const url = toUrl(PAGES[id].path);
@@ -91,17 +94,21 @@ export default function App() {
           {perm === 'default' && (
             <button className="btn-light" onClick={askPermission}>알림 켜기</button>
           )}
+          <button className="btn-light" onClick={() => setDataOpen(true)}>관리</button>
+          <ThemeToggle />
           <AccountStatus />
         </div>
       </aside>
 
       <main className={`main ${tab === 'home' ? 'main-home' : ''}`} onClick={onMainClick}>
-        {tab === 'home' && <Dashboard onNavigate={setTab} />}
+        {tab === 'home' && <Dashboard onNavigate={setTab} onOpenData={() => setDataOpen(true)} />}
         {tab === 'ledger' && <Ledger />}
         {tab === 'todos' && <Todos />}
         {tab === 'journal' && <Journal />}
         {tab === 'lists' && <Lists />}
       </main>
+
+      {dataOpen && <DataManager onClose={() => setDataOpen(false)} />}
 
       {menuOpen && (
         <div className="page-menu-backdrop" onClick={() => setMenuOpen(false)}>
@@ -123,6 +130,8 @@ export default function App() {
               </button>
             ))}
             <div className="page-menu-account">
+              <button className="btn-light" onClick={() => { setMenuOpen(false); setDataOpen(true); }}>관리</button>
+              <ThemeToggle />
               <AccountStatus />
             </div>
           </nav>

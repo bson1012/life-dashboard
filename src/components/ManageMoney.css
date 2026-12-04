@@ -40,7 +40,7 @@
   margin: 14px 0 4px;
   font-size: 12px;
   font-weight: 700;
-  color: #7a6f86;
+  color: var(--lilac-muted);
 }
 
 .manage-row {
@@ -48,7 +48,7 @@
   align-items: center;
   gap: 10px;
   padding: 10px 0;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid var(--hair);
 }
 
 .manage-row-top {
@@ -66,7 +66,7 @@
 
 .grip {
   cursor: grab;
-  color: #b3a9bd;
+  color: var(--grip);
   user-select: none;
   padding-top: 2px;
 }
@@ -93,7 +93,7 @@
   gap: 4px;
   padding: 3px 4px 3px 9px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.6);
+  background: var(--glass-soft);
   font-size: 12px;
 }
 
@@ -124,7 +124,7 @@
   gap: 6px;
   padding: 10px 12px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.5);
+  background: var(--glass-soft);
 }
 
 .rule-title {

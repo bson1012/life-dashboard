@@ -60,7 +60,7 @@ export default function DataManager({ onClose }) {
         </section>
 
         {message && <p style={{ marginTop: 16, fontSize: 14 }}>{message}</p>}
-        {error && <p style={{ marginTop: 16, fontSize: 14, color: '#b3261e' }}>{error}</p>}
+        {error && <p style={{ marginTop: 16, fontSize: 14, color: 'var(--danger)' }}>{error}</p>}
       </div>
     </div>
   );

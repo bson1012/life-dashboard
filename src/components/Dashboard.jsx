@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useCollection } from '../data/useCollection';
-import DataManager from './DataManager';
 import { categoryColor } from '../utils/categoryColor';
 import { PAGES } from '../config/pages';
 import { summarize } from '../utils/ledger';
@@ -25,7 +24,7 @@ function Donut({ slices, center }) {
   let offset = 0;
   return (
     <svg viewBox="0 0 100 100" className="donut" role="img" aria-label="원 그래프">
-      <circle cx="50" cy="50" r={r} fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="14" />
+      <circle cx="50" cy="50" r={r} fill="none" strokeWidth="14" style={{ stroke: "var(--ring-track)" }} />
       {total > 0 &&
         slices.map((s, i) => {
           const len = (s.value / total) * c;
@@ -94,8 +93,56 @@ function CategoryTile({ title, rows, month, onClick }) {
   );
 }
 
-export default function Dashboard({ onNavigate }) {
-  const [dataOpen, setDataOpen] = useState(false);
+// 홈 맨 위: 오늘·내일·이번 주에 할 일을 부드럽게 요약합니다. 카드를 누르면 할 일 페이지로 갑니다.
+// 시간은 실제로 정한 경우만 보입니다. 날짜만 고른 할 일(00:00)에는 시간을 붙이지 않습니다.
+const timeOf = (dueAt) => {
+  const hm = dueAt && dueAt.length > 10 ? dueAt.slice(11, 16) : '';
+  return hm && hm !== '00:00' ? hm : '';
+};
+function TodaySummary({ today, todayTodos, tomorrowTodos, weekTodos, onOpen }) {
+  const groups = [
+    { key: 'today', label: '오늘', items: todayTodos, empty: '오늘은 여유로운 하루예요' },
+    { key: 'tomorrow', label: '내일', items: tomorrowTodos, empty: '내일은 비어 있어요' },
+    { key: 'week', label: '이번 주', items: weekTodos, empty: '이번 주는 여유가 있어요' },
+  ];
+  const total = todayTodos.length + tomorrowTodos.length + weekTodos.length;
+  const overdue = todayTodos.filter((t) => t.date < today).length;
+  return (
+    <section className="glass summary clickable" onClick={onOpen}>
+      <div className="summary-head">
+        <div>
+          <p className="tile-label">오늘과 이번 주</p>
+          <b className="summary-title">
+            {total === 0 ? '오늘은 가볍게 쉬어가도 좋은 날이에요 ☁️' : `해야 할 일 ${total}개가 기다리고 있어요`}
+          </b>
+        </div>
+        {overdue > 0 && <small className="summary-overdue">지난 할 일 {overdue}개도 있어요. 천천히 살펴봐요 🍃</small>}
+      </div>
+      <div className="summary-groups">
+        {groups.map((g) => (
+          <div key={g.key} className={`summary-group summary-${g.key}`}>
+            <h4>{g.label} <span>{g.items.length}</span></h4>
+            {g.items.length === 0 ? (
+              <small className="muted">{g.empty}</small>
+            ) : (
+              <ul>
+                {g.items.slice(0, 4).map((t) => (
+                  <li key={t.id}>
+                    <span>{t.title}</span>
+                    {timeOf(t.dueAt) && <small>{timeOf(t.dueAt)}</small>}
+                  </li>
+                ))}
+                {g.items.length > 4 && <li className="summary-more">외 {g.items.length - 4}개</li>}
+              </ul>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default function Dashboard({ onNavigate, onOpenData }) {
   const tx = useCollection('transactions');
   const todos = useCollection('todos');
   const journal = useCollection('journal');
@@ -173,12 +220,20 @@ export default function Dashboard({ onNavigate }) {
           <p className="home-date">{greeting} · {today}</p>
         </div>
         <button
-          onClick={() => setDataOpen(true)}
+          onClick={onOpenData}
           className="home-manage-btn"
         >
           관리
         </button>
       </header>
+
+      <TodaySummary
+        today={today}
+        todayTodos={todayTodos}
+        tomorrowTodos={tomorrowTodos}
+        weekTodos={weekTodos}
+        onOpen={() => onNavigate('todos')}
+      />
 
       <div className="home-columns">
         {/* 첫 번째 칸: 지출 / 카테고리 사용률 */}
@@ -244,7 +299,12 @@ export default function Dashboard({ onNavigate }) {
                         {date && <em className="when-tag">{whenLabel(date)}</em>}
                         {t.title}
                       </span>
-                      {t.dueAt && <small className={overdue ? 'overdue' : ''}>{formatDateTime(t.dueAt)}</small>}
+                      {/* 날짜는 위 그룹 표시가 알려 주므로, 지난 할 일만 날짜·시간을 다 보여 줍니다 */}
+                      {(overdue || timeOf(t.dueAt)) && (
+                        <small className={overdue ? 'overdue' : ''}>
+                          {overdue ? formatDateTime(t.dueAt) : timeOf(t.dueAt)}
+                        </small>
+                      )}
                     </li>
                   );
                 })}
@@ -305,10 +365,9 @@ export default function Dashboard({ onNavigate }) {
 
       {/* 휴대폰: 관리 버튼은 맨 아래 */}
       <div className="home-manage-bottom">
-        <button onClick={() => setDataOpen(true)} className="home-manage-btn">관리</button>
+        <button onClick={onOpenData} className="home-manage-btn">관리</button>
       </div>
 
-      {dataOpen && <DataManager onClose={() => setDataOpen(false)} />}
     </div>
   );
 }

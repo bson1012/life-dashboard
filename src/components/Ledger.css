@@ -5,12 +5,12 @@
 /* 이동(계좌 간 이체): 수입·지출과 구분되도록 중립색을 씁니다. */
 .tag.transfer-tag {
   background: transparent;
-  color: #4b5768;
-  border: 1px solid #dfe3ea;
+  color: var(--slate);
+  border: 1px solid var(--field-edge);
 }
 
 .transfer-amt {
-  color: #4b5768;
+  color: var(--slate);
 }
 
 /* 결제수단 필터 드롭다운: 칩 옆에 펼쳐지는 목록 */
@@ -30,7 +30,7 @@
   margin: 0;
   padding: 6px;
   list-style: none;
-  background: #fff;
+  background: var(--card);
   border-radius: 12px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 }
@@ -50,7 +50,7 @@
 }
 
 .pay-filter-menu button:hover {
-  background: rgba(0, 0, 0, 0.05);
+  background: var(--hover);
 }
 
 .pay-filter-menu button.on {
@@ -69,11 +69,11 @@
   align-items: baseline;
   gap: 10px;
   padding: 8px 0;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid var(--hair);
 }
 
 .stat-billed {
-  background: rgba(255, 255, 255, 0.4);
+  background: var(--glass-soft);
 }
 
 @media (max-width: 760px) {
@@ -115,9 +115,9 @@
 }
 
 .flag-chip {
-  border: 1px solid rgba(120, 100, 140, 0.35);
+  border: 1px solid var(--chip-edge);
   background: transparent;
-  color: #7a6f86;
+  color: var(--lilac-muted);
   border-radius: 999px;
   padding: 2px 9px;
   font-size: 12px;
@@ -125,14 +125,14 @@
 }
 
 .flag-chip.on {
-  background: #f3e8f1;
-  border-color: #d9b6cc;
-  color: #7a3c60;
+  background: var(--chip-on);
+  border-color: var(--chip-on-edge);
+  color: var(--chip-on-text);
   font-weight: 700;
 }
 
 .cancel-status {
-  color: #a0607a;
+  color: var(--rose-text);
   font-size: 12px;
 }
 
@@ -160,7 +160,7 @@
   margin-top: 12px;
   padding: 12px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.5);
+  background: var(--glass-soft);
 }
 
 .cancel-form > b {
@@ -179,7 +179,7 @@
   gap: 8px;
   margin-top: 12px;
   font-size: 13px;
-  color: var(--muted, #8a7f96);
+  color: var(--muted-2);
 }
 
 .money-stack {
@@ -216,7 +216,7 @@
 }
 
 .totals dt {
-  color: var(--muted, #8a7f96);
+  color: var(--muted-2);
 }
 
 .totals dd {
@@ -412,7 +412,7 @@
 
 .mini-seg {
   display: inline-flex;
-  border: 1px solid rgba(120, 100, 140, 0.35);
+  border: 1px solid var(--chip-edge);
   border-radius: 999px;
   overflow: hidden;
 }
@@ -420,15 +420,15 @@
 .mini-seg button {
   border: 0;
   background: transparent;
-  color: #8a7f96;
+  color: var(--muted-2);
   padding: 6px 10px;
   font-size: 13px;
   cursor: pointer;
 }
 
 .mini-seg button.active {
-  background: #f3e8f1;
-  color: #7a3c60;
+  background: var(--chip-on);
+  color: var(--chip-on-text);
   font-weight: 700;
 }
 
@@ -689,8 +689,8 @@
 
 /* 내역 목록의 실적/공제/보연 개인 칩: 카테고리 칩(분홍)과 구분되도록 중립 회색을 씁니다. */
 .money-pay .flag-chip.on {
-  background: #eef0f4;
-  border-color: #b8bfcc;
-  color: #3b3346;
+  background: var(--chip-neutral);
+  border-color: var(--chip-neutral-edge);
+  color: var(--chip-neutral-text);
   font-weight: 600;
 }

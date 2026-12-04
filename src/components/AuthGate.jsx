@@ -243,7 +243,7 @@ export default function AuthGate({ children }) {
           required
         />
         {notice && <small className="muted">{notice}</small>}
-        {error && <small style={{ color: '#b3261e' }}>{error}</small>}
+        {error && <small style={{ color: 'var(--danger)' }}>{error}</small>}
         <button className="btn-dark" type="submit" disabled={busy || !online}>
           {busy ? '로그인 중…' : '로그인'}
         </button>

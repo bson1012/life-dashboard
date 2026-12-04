@@ -5,6 +5,13 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>lifeHub</title>
+    <script>
+      // 저장된 다크/라이트 설정을 화면을 그리기 전에 적용해서 깜박임을 막습니다.
+      try {
+        var t = localStorage.getItem('lifehub-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

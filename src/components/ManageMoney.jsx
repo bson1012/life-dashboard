@@ -300,7 +300,7 @@ function BulkImport({ txApi, payApi }) {
                       </span>
                     </label>
                   </div>
-                  {r.error && <small style={{ color: '#b3261e' }}>{r.error}</small>}
+                  {r.error && <small style={{ color: 'var(--danger)' }}>{r.error}</small>}
                   {r.duplicate && <small style={{ color: '#8a6408' }}>같은 거래가 이미 있어요. 넣으려면 체크하세요.</small>}
                   {!r.error && r.type === 'transfer' && (
                     <div style={{ display: 'flex', gap: 6, marginTop: 6, flexWrap: 'wrap', alignItems: 'center' }}>

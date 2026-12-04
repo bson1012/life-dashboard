@@ -13,8 +13,8 @@
   list-style: none;
   max-height: 260px;
   overflow-y: auto;
-  background: #fff;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: var(--card);
+  border: 1px solid var(--line);
   border-radius: 12px;
   box-shadow: 0 10px 30px rgba(60, 40, 80, 0.18);
 }
@@ -28,11 +28,11 @@
   border-radius: 8px;
   cursor: pointer;
   font-size: 14px;
-  color: #2d2538;
+  color: var(--text);
 }
 
 .combo-list li.active {
-  background: #f3e8f1;
+  background: var(--chip-on);
 }
 
 .combo-list li.current span {
@@ -40,11 +40,11 @@
 }
 
 .combo-list small {
-  color: #8a7f96;
+  color: var(--muted-2);
   flex-shrink: 0;
 }
 
 .combo-list .combo-empty {
   cursor: default;
-  color: #8a7f96;
+  color: var(--muted-2);
 }
