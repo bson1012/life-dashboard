@@ -5,6 +5,9 @@ import { PAGES } from '../config/pages';
 import { summarize } from '../utils/ledger';
 import { formatDateTime, formatWon, monthStr, toDateStr, todayStr } from '../utils/format';
 import { MOODS, moodEmoji } from '../utils/mood';
+import { agendaItems, timeOf } from '../utils/calendar';
+import TodaySummary from './TodaySummary';
+import './TodaySummary.css';
 
 // 파스텔 팔레트 (카테고리 순서대로 사용)
 const MOOD_COLORS = { great: '#fde08a', good: '#bfe8d2', ok: '#c7d2fe', bad: '#dccbf5', awful: '#f4a7b9' };
@@ -93,54 +96,6 @@ function CategoryTile({ title, rows, month, onClick }) {
   );
 }
 
-// 홈 맨 위: 오늘·내일·이번 주에 할 일을 부드럽게 요약합니다. 카드를 누르면 할 일 페이지로 갑니다.
-// 시간은 실제로 정한 경우만 보입니다. 날짜만 고른 할 일(00:00)에는 시간을 붙이지 않습니다.
-const timeOf = (dueAt) => {
-  const hm = dueAt && dueAt.length > 10 ? dueAt.slice(11, 16) : '';
-  return hm && hm !== '00:00' ? hm : '';
-};
-function TodaySummary({ today, todayTodos, tomorrowTodos, weekTodos, onOpen }) {
-  const groups = [
-    { key: 'today', label: '오늘', items: todayTodos, empty: '오늘은 여유로운 하루예요' },
-    { key: 'tomorrow', label: '내일', items: tomorrowTodos, empty: '내일은 비어 있어요' },
-    { key: 'week', label: '이번 주', items: weekTodos, empty: '이번 주는 여유가 있어요' },
-  ];
-  const total = todayTodos.length + tomorrowTodos.length + weekTodos.length;
-  const overdue = todayTodos.filter((t) => t.date < today).length;
-  return (
-    <section className="glass summary clickable" onClick={onOpen}>
-      <div className="summary-head">
-        <div>
-          <p className="tile-label">오늘과 이번 주</p>
-          <b className="summary-title">
-            {total === 0 ? '오늘은 가볍게 쉬어가도 좋은 날이에요 ☁️' : `해야 할 일 ${total}개가 기다리고 있어요`}
-          </b>
-        </div>
-        {overdue > 0 && <small className="summary-overdue">지난 할 일 {overdue}개도 있어요. 천천히 살펴봐요 🍃</small>}
-      </div>
-      <div className="summary-groups">
-        {groups.map((g) => (
-          <div key={g.key} className={`summary-group summary-${g.key}`}>
-            <h4>{g.label} <span>{g.items.length}</span></h4>
-            {g.items.length === 0 ? (
-              <small className="muted">{g.empty}</small>
-            ) : (
-              <ul>
-                {g.items.slice(0, 4).map((t) => (
-                  <li key={t.id}>
-                    <span>{t.title}</span>
-                    {timeOf(t.dueAt) && <small>{timeOf(t.dueAt)}</small>}
-                  </li>
-                ))}
-                {g.items.length > 4 && <li className="summary-more">외 {g.items.length - 4}개</li>}
-              </ul>
-            )}
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 export default function Dashboard({ onNavigate, onOpenData }) {
   const tx = useCollection('transactions');
@@ -148,6 +103,7 @@ export default function Dashboard({ onNavigate, onOpenData }) {
   const journal = useCollection('journal');
   const lists = useCollection('lists');
   const listItems = useCollection('listItems');
+  const events = useCollection('events');
 
   const month = monthStr();
   const today = todayStr();
@@ -186,6 +142,8 @@ export default function Dashboard({ onNavigate, onOpenData }) {
   const tomorrowTodos = upcoming.filter((t) => t.date === tomorrow);
   const weekTodos = upcoming.filter((t) => t.date > tomorrow && t.date <= weekEnd);
   const whenLabel = (date) => (date <= today ? '오늘' : date === tomorrow ? '내일' : '이번 주');
+  // 홈 요약: 할 일과 일정을 한 목록으로 합칩니다.
+  const agenda = agendaItems(todos.rows, events.rows);
 
   // 할 일 리스트: 아직 안 끝난 할 일 전부(마감 있는 것 먼저, 마감 순). 칸 안에서 스크롤됩니다.
   const openTodos = todos.rows
@@ -216,7 +174,6 @@ export default function Dashboard({ onNavigate, onOpenData }) {
     <div className="home">
       <header className="home-head">
         <div>
-          <h2>{PAGES.home.label}</h2>
           <p className="home-date">{greeting} · {today}</p>
         </div>
         <button
@@ -229,10 +186,10 @@ export default function Dashboard({ onNavigate, onOpenData }) {
 
       <TodaySummary
         today={today}
-        todayTodos={todayTodos}
-        tomorrowTodos={tomorrowTodos}
-        weekTodos={weekTodos}
-        onOpen={() => onNavigate('todos')}
+        tomorrow={tomorrow}
+        weekEnd={weekEnd}
+        agenda={agenda}
+        onOpen={() => onNavigate('calendar')}
       />
 
       <div className="home-columns">

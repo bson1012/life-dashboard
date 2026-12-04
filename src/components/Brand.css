@@ -1,0 +1,77 @@
+/* lifeHub 로고 = 홈 버튼 (사이드바와 휴대폰 상단 바 공통) */
+.brand-home {
+  background: none;
+  border: none;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 14px;
+}
+.brand-home:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.brand-home:hover .logo {
+  transform: scale(1.05);
+}
+.brand-home .logo {
+  transition: transform 0.15s;
+}
+
+/* 데스크톱: 사이드바 머리글 안의 로고 버튼 (.brand 의 여백과 글자 크기 유지) */
+.brand.brand-home {
+  width: 100%;
+  margin: 0;
+}
+
+/* 휴대폰 상단 바: 평소에는 숨기고, 작은 화면에서만 보입니다 */
+.mobile-top {
+  display: none;
+}
+@media (max-width: 760px) {
+  .mobile-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding: 14px 16px 10px;
+    background: var(--bg);
+  }
+  .mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .mobile-brand .logo {
+    width: 28px;
+    height: 28px;
+  }
+  /* 메뉴 버튼: 작대기 세 개 (≡) */
+  .menu-btn {
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 14px;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    padding: 0;
+  }
+  .menu-btn span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--text);
+  }
+}

@@ -1,0 +1,21 @@
+/* 홈 요약 브리핑: 이번 주 일정 한 줄과 일정 표시 */
+.summary-brief {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--glass-soft);
+  border: 1px solid var(--glass-edge);
+}
+.summary-kind {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 0 6px;
+  margin-right: 6px;
+  border-radius: 999px;
+  background: var(--tint-blue);
+  color: var(--tint-blue-text);
+}

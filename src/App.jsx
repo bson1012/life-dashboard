@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import Dashboard from './components/Dashboard';
 import Ledger from './components/Ledger';
 import Todos from './components/Todos';
+import Calendar from './components/Calendar';
 import Journal from './components/Journal';
 import Lists from './components/Lists';
 import { repo } from './data/repository';
@@ -12,6 +13,7 @@ import AccountStatus from './components/AccountStatus';
 import DataManager from './components/DataManager';
 import ThemeToggle from './components/ThemeToggle';
 import './App.css';
+import './components/Brand.css';
 
 
 const hasNotification = typeof Notification !== 'undefined';
@@ -77,11 +79,26 @@ export default function App() {
 
   return (
     <div className="app">
-      <aside className="sidebar">
-        <div className="brand">
+      {/* 휴대폰: 사이드바가 없으니 위쪽 바의 lifeHub 로고가 홈으로 가는 길입니다 */}
+      <header className="mobile-top">
+        <button type="button" className="brand-home mobile-brand" onClick={() => setTab('home')} aria-label="홈으로">
           <img className="logo" src={logo} alt="" />
           <span>lifeHub</span>
-        </div>
+        </button>
+        {/* 휴대폰: 오른쪽 메뉴 버튼 → 페이지 이동 · 관리 · 테마 시트 */}
+        <button type="button" className="menu-btn" onClick={() => setMenuOpen(true)} aria-label="메뉴 열기">
+          <span />
+          <span />
+          <span />
+        </button>
+      </header>
+
+      <aside className="sidebar">
+        {/* 로고 = 홈 버튼 */}
+        <button type="button" className="brand brand-home" onClick={() => setTab('home')} aria-label="홈으로">
+          <img className="logo" src={logo} alt="" />
+          <span>lifeHub</span>
+        </button>
         <nav>
           {TABS.map((t) => (
             <button key={t.id} className={`nav-item ${tab === t.id ? 'active' : ''}`} onClick={() => setTab(t.id)}>
@@ -103,6 +120,7 @@ export default function App() {
       <main className={`main ${tab === 'home' ? 'main-home' : ''}`} onClick={onMainClick}>
         {tab === 'home' && <Dashboard onNavigate={setTab} onOpenData={() => setDataOpen(true)} />}
         {tab === 'ledger' && <Ledger />}
+        {tab === 'calendar' && <Calendar onNavigate={setTab} />}
         {tab === 'todos' && <Todos />}
         {tab === 'journal' && <Journal />}
         {tab === 'lists' && <Lists />}
